@@ -105,10 +105,112 @@ nav .ask{background:#FFC107;color:#0A1931;width:52px;height:52px;border-radius:5
 <div id="groupBox"></div>
 <div class="q"><b>Group Chat</b><div id="chatBox">Jenkwe: Who sabi photosynthesis?</div><input id="chatInput" placeholder="Type message..."><button onclick="sendChat()">Send</button></div></div>
 
-<!-- PLAY -->
-<div id="play" class="page"><h2>Play 🎮</h2>
-<div class="big"><h3>⚔️ Battle Your Friend!</h3><button onclick="startQuiz()">Battle Friend</button></div>
-<div id="quizBox"></div></div>
+<!-- ===== BATTLE FRIEND - 5 GAMES INSIDE ===== -->
+<div id="battle" style="background:#1e293b;border-radius:16px;padding:14px;margin:12px 0">
+<h2 style="text-align:center">⚔️ Battle Friend - Play With Your Friend!</h2>
+<p style="text-align:center">Choose 1 game, play with your friend for same phone!</p>
+
+<!-- TABS FOR 5 GAMES -->
+<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+<button onclick="battleShow(0,this)" class="btBtn" style="background:#facc15;color:black;padding:10px;border:0;border-radius:20px;font-weight:bold">🏃 Runner</button>
+<button onclick="battleShow(1,this)" class="btBtn" style="background:#334155;color:white;padding:10px;border:0;border-radius:20px;font-weight:bold">🧟 Zombie</button>
+<button onclick="battleShow(2,this)" class="btBtn" style="background:#334155;color:white;padding:10px;border:0;border-radius:20px;font-weight:bold">⚽ Football</button>
+<button onclick="battleShow(3,this)" class="btBtn" style="background:#334155;color:white;padding:10px;border:0;border-radius:20px;font-weight:bold">🚗 Car Race</button>
+<button onclick="battleShow(4,this)" class="btBtn" style="background:#334155;color:white;padding:10px;border:0;border-radius:20px;font-weight:bold">👾 Word Shooter</button>
+</div>
+
+<!-- GAME 1 RUNNER -->
+<div class="btGame" style="display:block;text-align:center">
+<h3>🏃 Edu Runner - Battle</h3>
+<p>Player 1: <span id="bRun1">0</span> | Player 2: <span id="bRun2">0</span> | Turn: <span id="bRunTurn">Player 1</span></p>
+<canvas id="bRunCanvas" width="480" height="200" style="background:#020617;border-radius:12px;width:100%"></canvas><br>
+<button onclick="bJump()" style="background:#22c55e;border:0;padding:12px 18px;border-radius:12px;color:white;font-weight:bold">⬆️ JUMP</button>
+<button onclick="bStartRun()" style="background:#3b82f6;border:0;padding:12px 18px;border-radius:12px;color:white;font-weight:bold">▶️ Start</button>
+<p>Jump 📚 to score. Hit 🪨 = answer question!</p>
+<div id="bRunQ" style="display:none;background:white;color:black;border-radius:12px;padding:10px"><div id="bRunQText" style="font-weight:bold"></div><div id="bRunOpts"></div></div>
+</div>
+
+<!-- GAME 2 ZOMBIE -->
+<div class="btGame" style="display:none;text-align:center">
+<h3>🧟 Zombie Maths - Battle</h3>
+<p>Player 1 Distance: <span id="bZom1">0</span>m | Player 2: <span id="bZom2">0</span>m | Turn: <span id="bZomTurn">Player 1</span></p>
+<div style="font-size:40px">🏃‍♂️ 🧟</div>
+<div id="bZomQ" style="background:white;color:black;border-radius:12px;padding:12px;font-weight:bold">Click Start!</div>
+<div id="bZomOpts"></div>
+<button onclick="bStartZombie()" style="background:#22c55e;border:0;padding:12px 18px;border-radius:12px;color:white;font-weight:bold;margin-top:8px">▶️ Start Zombie Battle</button>
+</div>
+
+<!-- GAME 3 FOOTBALL -->
+<div class="btGame" style="display:none;text-align:center">
+<h3>⚽ Football Penalty - Battle</h3>
+<p>Player 1 Goals: <span id="bFoot1">0</span> | Player 2 Goals: <span id="bFoot2">0</span> | Turn: <span id="bFootTurn">Player 1</span></p>
+<div style="font-size:50px" id="bFootEmoji">⚽ 🥅</div>
+<div id="bFootQ" style="background:white;color:black;border-radius:12px;padding:12px;font-weight:bold">Click Start Match!</div>
+<div id="bFootOpts"></div>
+<button onclick="bStartFoot()" style="background:#22c55e;border:0;padding:12px 18px;border-radius:12px;color:white;font-weight:bold;margin-top:8px">▶️ Start Match</button>
+</div>
+
+<!-- GAME 4 CAR RACE -->
+<div class="btGame" style="display:none;text-align:center">
+<h3>🚗 Car Race - Battle</h3>
+<div style="background:#334155;border-radius:12px;height:90px;position:relative;overflow:hidden"><div id="bCar1" style="position:absolute;left:5px;font-size:35px;transition:left .5s">🚗</div><div id="bCar2" style="position:absolute;left:5px;top:45px;font-size:35px;transition:left .5s">🚙</div><div style="position:absolute;right:5px;font-size:45px">🏁</div></div>
+<div id="bCarQ" style="background:white;color:black;border-radius:12px;padding:12px;font-weight:bold;margin-top:8px">Click Start Race!</div>
+<div id="bCarOpts"></div>
+<button onclick="bStartCar()" style="background:#22c55e;border:0;padding:12px 18px;border-radius:12px;color:white;font-weight:bold;margin-top:8px">▶️ Start Race</button>
+</div>
+
+<!-- GAME 5 WORD SHOOTER -->
+<div class="btGame" style="display:none;text-align:center">
+<h3>👾 Word Shooter - Battle</h3>
+<p>Player 1: <span id="bWord1">0</span> | Player 2: <span id="bWord2">0</span> | Turn: <span id="bWordTurn">Player 1</span></p>
+<div id="bWordQ" style="background:white;color:black;border-radius:12px;padding:12px;font-weight:bold">Click Start!</div>
+<div id="bWordOpts"></div>
+<button onclick="bStartWord()" style="background:#22c55e;border:0;padding:12px 18px;border-radius:12px;color:white;font-weight:bold;margin-top:8px">▶️ Start Shooting</button>
+</div>
+
+</div>
+
+<script>
+function battleShow(n,btn){
+document.querySelectorAll('.btGame').forEach((c,i)=>c.style.display=i===n?'block':'none');
+document.querySelectorAll('.btBtn').forEach(b=>{b.style.background='#334155';b.style.color='white'});
+btn.style.background='#facc15';btn.style.color='black';
+}
+function bShuffle(a){return a.sort(()=>Math.random()-0.5)}
+function bMakeOpts(correct,wrongs,boxId,fn){
+let opts=bShuffle([correct,...wrongs]);
+document.getElementById(boxId).innerHTML=opts.map(o=>`<button onclick="${fn}('${o}')" style="display:block;width:100%;padding:12px;margin:6px 0;border:0;border-radius:10px;background:#e2e8f0;font-weight:bold">${o}</button>`).join('');
+}
+// RUNNER BATTLE
+let brCtx=document.getElementById('bRunCanvas').getContext('2d'),brX=50,brY=150,brVy=0,brJump=false,brObs=[],brBooks=[],brP1=0,brP2=0,brTurn='Player 1',brRun=false,brT;
+function bStartRun(){brRun=true;brObs=[];brBooks=[];clearInterval(brT);brT=setInterval(bDrawRun,30)}
+function bJump(){if(!brJump){brVy=-11;brJump=true}}
+function bDrawRun(){if(!brRun)return;brCtx.clearRect(0,0,480,200);brCtx.fillStyle='#38bdf8';brCtx.fillRect(0,170,480,30);brVy+=0.7;brY+=brVy;if(brY>=150){brY=150;brVy=0;brJump=false}brCtx.font='28px Arial';brCtx.fillText('🏃',brX,brY+25);if(Math.random()<0.02)brObs.push({x:480});if(Math.random()<0.03)brBooks.push({x:480});brObs.forEach(o=>o.x-=4);brBooks.forEach(b=>b.x-=4);brObs=brObs.filter(o=>o.x>-20);brBooks=brBooks.filter(b=>b.x>-20);brObs.forEach(o=>brCtx.fillText('🪨',o.x,175));brBooks.forEach(b=>brCtx.fillText('📚',b.x,130));brBooks.forEach((b,i)=>{if(Math.abs(b.x-brX)<25&&Math.abs(130-brY)<40){brBooks.splice(i,1);if(brTurn==='Player 1'){brP1+=10;document.getElementById('bRun1').innerText=brP1}else{brP2+=10;document.getElementById('bRun2').innerText=brP2}}});brObs.forEach((o,i)=>{if(Math.abs(o.x-brX)<20&&brY>130){brObs.splice(i,1);bAskRunQ()}})}
+let brQ;
+function bAskRunQ(){brRun=false;clearInterval(brT);let qs=[['2+3=?','5','4','6','7'],['5x4=?','20','15','25','30'],['Capital of Nigeria?','Abuja','Lagos','Kano','Enugu']];let q=qs[Math.floor(Math.random()*qs.length)];brQ=q[1];document.getElementById('bRunQ').style.display='block';document.getElementById('bRunQText').innerText=brTurn+' answer: '+q[0];bMakeOpts(q[1],[q[2],q[3],q[4]],'bRunOpts','bRunAns')}
+window.bRunAns=(a)=>{document.getElementById('bRunQ').style.display='none';if(a===brQ){if(brTurn==='Player 1'){brP1+=20;document.getElementById('bRun1').innerText=brP1}else{brP2+=20;document.getElementById('bRun2').innerText=brP2}alert('Correct! +20')}else{alert('Wrong!')}brTurn=brTurn==='Player 1'?'Player 2':'Player 1';document.getElementById('bRunTurn').innerText=brTurn;bStartRun()}
+// ZOMBIE BATTLE
+let bz1=0,bz2=0,bzTurn='Player 1',bzQ;
+function bStartZombie(){bz1=0;bz2=0;bNextZombie()}
+function bNextZombie(){let a=Math.floor(Math.random()*12)+2,b=Math.floor(Math.random()*12)+2;bzQ=a+b;document.getElementById('bZomQ').innerText=bzTurn+': '+a+' + '+b+' = ?';bMakeOpts(String(bzQ),[String(bzQ+1),String(bzQ-1),String(bzQ+2)],'bZomOpts','bZomAns')}
+window.bZomAns=(a)=>{if(a==bzQ){if(bzTurn==='Player 1'){bz1+=10;document.getElementById('bZom1').innerText=bz1}else{bz2+=10;document.getElementById('bZom2').innerText=bz2}alert('Correct! +10m')}else{alert('Wrong! Zombie near!')}if(bz1>=100){alert('PLAYER 1 WINS! 🏆');return}if(bz2>=100){alert('PLAYER 2 WINS! 🏆');return}bzTurn=bzTurn==='Player 1'?'Player 2':'Player 1';document.getElementById('bZomTurn').innerText=bzTurn;bNextZombie()}
+// FOOTBALL BATTLE
+let bf1=0,bf2=0,bfTurn='Player 1',bfQ,bfRound=1;
+function bStartFoot(){bf1=0;bf2=0;bfRound=1;bNextFoot()}
+function bNextFoot(){if(bfRound>6){alert(bf1>bf2?'PLAYER 1 WINS 🏆':bf2>bf1?'PLAYER 2 WINS 🏆':'DRAW!');return}let qs=[['9x9?','81','72','90','99'],['Capital of Ghana?','Accra','Lagos','Abuja','Kumasi'],['10-4=?','6','5','7','4'],['H2O na wetin?','Water','Salt','Air','Fire']];let q=qs[Math.floor(Math.random()*qs.length)];bfQ=q[1];document.getElementById('bFootQ').innerText=bfTurn+' Round '+bfRound+': '+q[0];bMakeOpts(q[1],[q[2],q[3],q[4]],'bFootOpts','bFootAns')}
+window.bFootAns=(a)=>{if(a===bfQ){if(bfTurn==='Player 1'){bf1++;document.getElementById('bFoot1').innerText=bf1}else{bf2++;document.getElementById('bFoot2').innerText=bf2}document.getElementById('bFootEmoji').innerText='⚽ GOAL! 🎉';alert('GOAL!')}else{document.getElementById('bFootEmoji').innerText='🧤 Saved!';alert('Saved!')}bfTurn=bfTurn==='Player 1'?'Player 2':'Player 1';document.getElementById('bFootTurn').innerText=bfTurn;bfRound++;setTimeout(()=>{document.getElementById('bFootEmoji').innerText='⚽ 🥅';bNextFoot()},400)}
+// CAR RACE BATTLE
+let bc1=0,bc2=0,bcTurn='Player 1',bcQ;
+function bStartCar(){bc1=0;bc2=0;document.getElementById('bCar1').style.left='5px';document.getElementById('bCar2').style.left='5px';bNextCar()}
+function bNextCar(){if(bc1>=90){alert('PLAYER 1 (🚗) WINS! 🏆');return}if(bc2>=90){alert('PLAYER 2 (🚙) WINS! 🏆');return}let qs=[['7x6=?','42','36','48','40'],['12/3=?','4','3','6','2'],['Largest planet?','Jupiter','Mars','Earth','Venus']];let q=qs[Math.floor(Math.random()*qs.length)];bcQ=q[1];document.getElementById('bCarQ').innerText=bcTurn+': '+q[0];bMakeOpts(q[1],[q[2],q[3],q[4]],'bCarOpts','bCarAns')}
+window.bCarAns=(a)=>{if(a===bcQ){if(bcTurn==='Player 1'){bc1+=15;document.getElementById('bCar1').style.left=(5+bc1*4)+'px'}else{bc2+=15;document.getElementById('bCar2').style.left=(5+bc2*4)+'px'}alert('Correct! Car move!')}else{alert('Wrong!')}bcTurn=bcTurn==='Player 1'?'Player 2':'Player 1';bNextCar()}
+// WORD SHOOTER BATTLE
+let bw1=0,bw2=0,bwTurn='Player 1',bwQ;
+function bStartWord(){bw1=0;bw2=0;bNextWord()}
+function bNextWord(){let ws=[['SCHOOL','SKOOL','SHOOL','SCHOL'],['BEAUTIFUL','BUTIFUL','BEAUTIFULL','BEUTIFUL'],['TEACHER','TECHER','TEACHAR','TEECHER'],['FRIEND','FREND','FRIENT','FRIENDD']];let w=ws[Math.floor(Math.random()*ws.length)];bwQ=w[0];document.getElementById('bWordQ').innerText=bwTurn+': Shoot CORRECT spelling of '+w[0].toLowerCase();bMakeOpts(w[0],[w[1],w[2],w[3]],'bWordOpts','bWordAns')}
+window.bWordAns=(a)=>{if(a===bwQ){if(bwTurn==='Player 1'){bw1+=20;document.getElementById('bWord1').innerText=bw1}else{bw2+=20;document.getElementById('bWord2').innerText=bw2}alert('PEW! Correct +20 🎯')}else{alert('Miss! Correct na '+bwQ)}bwTurn=bwTurn==='Player 1'?'Player 2':'Player 1';document.getElementById('bWordTurn').innerText=bwTurn;bNextWord()}
+</script>
+<!-- ===== END BATTLE FRIEND ===== -->
 
 <!-- PROFILE + PAYSTACK -->
 <div id="profile" class="page"><h2 id="profileName">Jenkwe Daniel</h2><p id="profileInfo">SS2 • 16 • Goal: JAMB</p>
