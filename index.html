@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduAI SmartLearn - Real AI + Paystack</title>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0A1931;color:white;max-width:480px;margin:0 auto;padding-bottom:100px}
+.page{display:none;padding:20px}.page.active{display:block}
+.logo{background:#FFC107;color:#0A1931;padding:9px 15px;border-radius:12px;font-weight:900;display:inline-block}
+h1{font-size:29px;line-height:1.1;margin:14px 0}h1 span{color:#FFC107}
+input,select,textarea{width:100%;padding:14px;border-radius:14px;border:none;margin:8px 0;font-size:15px}
+.btn{background:#FFC107;color:#0A1931;border:none;padding:15px;width:100%;border-radius:30px;font-weight:900;font-size:16px;margin:8px 0}
+.btn2{background:white;color:#0A1931;border:none;padding:13px;width:100%;border-radius:30px;font-weight:bold;margin:8px 0}
+.card{background:#FFC107;color:#0A1931;border-radius:18px;padding:15px;flex:1}
+.card small{background:#0A1931;color:white;padding:3px 8px;border-radius:20px;font-size:10px}
+.card button{background:#0A1931;color:white;border:none;padding:10px;width:100%;border-radius:20px;margin-top:10px}
+.cards{display:flex;gap:12px}
+.big{background:#FFC107;color:#0A1931;border-radius:18px;padding:18px;margin:14px 0}
+.big button{background:#0A1931;color:white;border:none;padding:12px;width:100%;border-radius:20px;margin-top:10px}
+.big2{background:#16294D;border-radius:18px;padding:18px;margin:14px 0}
+.big2 button{background:#FFC107;border:none;padding:12px;width:100%;border-radius:20px;margin-top:10px;font-weight:bold}
+.q{background:#16294D;padding:15px;border-radius:14px;margin:10px 0;white-space:pre-wrap}
+.q button{display:block;width:100%;margin:6px 0;padding:10px;border-radius:10px;border:1px solid #FFC107;background:transparent;color:white}
+nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:92%;max-width:440px;background:#16294D;border-radius:30px;display:flex;justify-content:space-around;padding:10px;z-index:99}
+nav button{background:none;border:none;color:white;font-size:11px}
+nav .ask{background:#FFC107;color:#0A1931;width:52px;height:52px;border-radius:50%;font-size:22px;margin-top:-28px;border:4px solid #0A1931}
+.center{text-align:center;padding-top:30px}.pill{display:inline-block;background:#16294D;padding:7px 12px;border-radius:20px;font-size:12px;margin:3px}
+</style>
+</head>
+<body>
+
+<!-- SIGN IN -->
+<div id="signin" class="page active"><div class="center"><div class="logo">🎓 EduAI SmartLearn</div>
+<h1>Welcome to<br><span>EduAI SmartLearn</span></h1><p style="color:#aaa">Learn Smart. Pass Am.</p><br>
+<input id="phone" placeholder="📱 Enter Phone Number e.g 0803...">
+<button class="btn" onclick="show('setup')">Continue with Phone Number →</button>
+<button class="btn2" onclick="show('setup')">G Continue with Google</button>
+<p style="font-size:12px;color:#aaa">Real AI + Real Paystack • English + Pidgin + Yoruba + Hausa + Igbo</p></div></div>
+
+<!-- SETUP -->
+<div id="setup" class="page"><div class="logo">🎓 EduAI</div><h1>Let's know<br><span>you small.</span></h1>
+<input id="uName" placeholder="What is your name?">
+<input id="uAge" type="number" placeholder="How old are you?">
+<select id="uClass"><option>JSS1</option><option>JSS2</option><option>JSS3</option><option>SS1</option><option selected>SS2</option><option>SS3</option><option>JAMB / UTME</option><option>University</option></select>
+<select id="uGoal"><option>JAMB / UTME</option><option>WAEC</option><option>NECO</option><option>School Exams</option><option>All of them</option></select>
+<select id="uLang"><option value="English">English</option><option value="Pidgin">Pidgin</option><option value="Yoruba">Yoruba</option><option value="Hausa">Hausa</option><option value="Igbo">Igbo</option></select>
+<button class="btn" onclick="finishSetup()">Start Learning →</button></div>
+
+<!-- HOME -->
+<div id="home" class="page"><div style="display:flex;justify-content:space-between"><div class="logo">🎓 EduAI</div><div>🔔 <span id="topName">J</span> • <span id="planBadge">FREE</span></div></div>
+<p style="color:#FFC107;margin-top:15px">Hello <span id="helloName">Jenkwe</span> 👋</p>
+<h1>I'm here to help and<br><span>support you.</span></h1>
+<div style="background:white;color:#333;padding:14px;border-radius:30px;margin:14px 0" onclick="show('ask')">🔍 Ask me anything — JAMB... ↗</div>
+<div><span class="pill" onclick="setLang('English')">English</span><span class="pill" onclick="setLang('Pidgin')">Pidgin</span><span class="pill" onclick="setLang('Yoruba')">Yoruba</span><span class="pill" onclick="setLang('Hausa')">Hausa</span><span class="pill" onclick="setLang('Igbo')">Igbo</span></div>
+<p style="font-size:12px;color:#aaa;margin-top:10px">FREE: AI <span id="freeLeft">5</span>/5 • Picture <span id="picLeft">3</span>/3</p>
+<div class="cards"><div class="card"><small>JAMB</small><h3>JAMB / UTME</h3><button onclick="show('cbt')">Start JAMB Prep</button></div>
+<div class="card"><small>WAEC</small><h3>WAEC / NECO</h3><button onclick="show('notes')">Start WAEC Prep</button></div></div>
+<div class="big"><small>📸 PICTURE SOLVER - REAL AI</small><h3>Snap Question, Get Answer</h3><button onclick="show('picture')">Snap Photo Now →</button></div>
+<div class="big"><small>EXAMINER MODE - REAL AI</small><h3>Naija Examiner Mode</h3><button onclick="show('examiner')">Try Examiner Mode →</button></div>
+<div class="big2"><h3>👥 Study Groups</h3><button onclick="show('groups')">Open Study Groups →</button></div>
+<div class="big2"><h3>My Personal AI Teacher</h3><button onclick="show('ask')">Talk To My Teacher →</button></div></div>
+
+<!-- NOTES -->
+<div id="notes" class="page"><h2>Notes Library</h2>
+<div class="q"><b>Nursery 1-3</b> FREE <button onclick="alert('Opening Notes...')">Open</button></div>
+<div class="q"><b>Primary 1-6</b> FREE <button onclick="alert('Opening Notes...')">Open</button></div>
+<div class="q"><b>JSS1-3</b> FREE <button onclick="alert('Opening Notes...')">Open</button></div>
+<div class="q"><b>SS1-3</b> 👑 PRO <button onclick="show('profile')">Go Pro to Unlock</button></div></div>
+
+<!-- ASK AI -->
+<div id="ask" class="page"><h2>Hello, <span class="helloName2">Jenkwe</span> 👋</h2><p>Language: <b id="curLang">English</b></p>
+<div class="q" onclick="askAI('Solve 3x + 6 = 2x + 17')"><b>∑ Solve maths</b><br>3x + 6 = 2x + 17</div>
+<div class="q" onclick="askAI('Explain photosynthesis in simple words')"><b>🔬 Explain science</b><br>Photosynthesis</div>
+<input id="qInput" placeholder="Ask EduAI anything...">
+<button class="btn" onclick="askCustom()">Ask Real AI →</button>
+<div id="aiAnswer" class="q" style="display:none"></div></div>
+
+<!-- PICTURE -->
+<div id="picture" class="page"><h2>📸 Picture Solver - REAL AI</h2>
+<input type="file" accept="image/*" capture="camera" id="picInput">
+<button class="btn" onclick="solvePicReal()">📷 Solve This Photo With Real AI →</button>
+<img id="picPreview" style="width:100%;border-radius:14px;display:none;margin-top:10px">
+<div id="picResult" class="q" style="display:none"></div></div>
+
+<!-- EXAMINER -->
+<div id="examiner" class="page"><h2>🇳🇬 Naija Examiner Mode - REAL AI</h2>
+<textarea id="essay" rows="6" placeholder="Paste your essay / answer here..."></textarea>
+<button class="btn" onclick="markEssayReal()">Mark My Work Like WAEC →</button>
+<div id="markResult" class="q" style="display:none"></div></div>
+
+<!-- CBT -->
+<div id="cbt" class="page"><h2>💻 CBT Mock</h2>
+<div class="q"><b>Quick — 40 Qs • 30 mins</b><button onclick="startCBT(40)">Start Quick CBT</button></div>
+<div class="q"><b>Real JAMB — 180 Qs • 2 Hours</b><button onclick="startCBT(180)">Start Real JAMB CBT</button></div>
+<div id="cbtBox"></div><div id="cbtTimer" style="color:#FFC107;font-weight:bold"></div></div>
+
+<!-- GROUPS -->
+<div id="groups" class="page"><h2>👥 Study Groups</h2>
+<input id="groupName" placeholder="Group name e.g SS2 Science Group">
+<button class="btn" onclick="createGroup()">Create Group + Get Link</button>
+<input id="joinCode" placeholder="Enter Join Code">
+<button class="btn2" onclick="joinGroup()">Join With Code</button>
+<div id="groupBox"></div>
+<div class="q"><b>Group Chat</b><div id="chatBox">Jenkwe: Who sabi photosynthesis?</div><input id="chatInput" placeholder="Type message..."><button onclick="sendChat()">Send</button></div></div>
+
+<!-- PLAY -->
+<div id="play" class="page"><h2>Play 🎮</h2>
+<div class="big"><h3>⚔️ Battle Your Friend!</h3><button onclick="startQuiz()">Battle Friend</button></div>
+<div id="quizBox"></div></div>
+
+<!-- PROFILE + PAYSTACK -->
+<div id="profile" class="page"><h2 id="profileName">Jenkwe Daniel</h2><p id="profileInfo">SS2 • 16 • Goal: JAMB</p>
+<div class="q"><b>👑 Go Pro — ₦1,500 / month</b><br>Unlimited AI + Unlimited Picture + SS1-SS3 + Unlimited Examiner
+<input id="proEmail" placeholder="Your email for payment e.g you@gmail.com">
+<button onclick="payWithPaystack()">Pay ₦1,500 With Paystack →</button></div>
+<div class="q"><b>👥 Invite friends</b><button onclick="alert('Your link: eduai.ng/invite/JENKWE')">Copy Invite Link</button></div>
+<button class="btn2" onclick="logout()">Log Out</button></div>
+
+<nav><button onclick="show('home')">🏠<br>Home</button><button onclick="show('notes')">📖<br>Notes</button><button class="ask" onclick="show('ask')">✨</button><button onclick="show('play')">🎮<br>Play</button><button onclick="show('profile')">👤<br>Profile</button></nav>
+
+<script>
+// ======== 🔑 PASTE YOUR 2 KEYS HERE ONLY - NO OTHER PLACE ========
+const GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"; // e.g AIza...
+const PAYSTACK_PUBLIC_KEY = "YOUR_PAYSTACK_PUBLIC_KEY"; // e.g pk_test_...
+// ================================================================
+
+let lang='English', freeAI=5, picCount=3, xp=80;
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function setLang(l){lang=l;document.getElementById('curLang').innerText=l}
+function finishSetup(){let n=document.getElementById('uName').value||'Jenkwe';let a=document.getElementById('uAge').value||'16';let c=document.getElementById('uClass').value;let g=document.getElementById('uGoal').value;lang=document.getElementById('uLang').value;localStorage.setItem('eduai_name',n);document.getElementById('helloName').innerText=n;document.querySelectorAll('.helloName2').forEach(e=>e.innerText=n);document.getElementById('topName').innerText=n.charAt(0);document.getElementById('profileName').innerText=n;document.getElementById('profileInfo').innerText=c+' • '+a+' • Goal: '+g+' • Lang: '+lang;document.getElementById('curLang').innerText=lang;show('home')}
+function logout(){localStorage.clear();show('signin')}
+
+// ======== REAL AI - GEMINI ========
+async function callGemini(prompt, imageBase64=null){
+if(GEMINI_API_KEY==="YOUR_GEMINI_API_KEY"){return "⚠️ You never put your Gemini API Key yet. Go to top of code, paste your key for GEMINI_API_KEY, then run again. Get free key for aistudio.google.com"}
+let parts=[{text:prompt}];
+if(imageBase64){parts.push({inline_data:{mime_type:"image/jpeg",data:imageBase64}})}
+let res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key="+GEMINI_API_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:parts}]})});
+let data=await res.json();
+try{return data.candidates[0].content.parts[0].text}catch(e){return "AI Error: "+JSON.stringify(data).slice(0,300)}
+}
+async function askAI(q){
+if(freeAI<=0 && document.getElementById('planBadge').innerText!=='PRO 👑'){alert('Free limit reached! Go Pro ₦1,500');show('profile');return}
+freeAI--;document.getElementById('freeLeft').innerText=freeAI;
+document.getElementById('aiAnswer').style.display='block';document.getElementById('aiAnswer').innerText='EduAI dey think... ⏳';
+let prompt="You are EduAI SmartLearn, a Nigerian teacher for JAMB/WAEC/NECO students. Answer in "+lang+" (if Pidgin, use Nigerian Pidgin. If Yoruba/Hausa/Igbo, answer in that language + English). Explain step-by-step with Nigerian examples. Question: "+q+" After answer, give 2 similar practice questions.";
+let ans=await callGemini(prompt);
+document.getElementById('aiAnswer').innerText="EduAI 💡 ["+lang+"]\n\n"+ans;
+}
+function askCustom(){let v=document.getElementById('qInput').value;if(v)askAI(v)}
+async function solvePicReal(){
+let file=document.getElementById('picInput').files[0];
+if(!file){alert('First choose photo!');return}
+if(picCount<=0 && document.getElementById('planBadge').innerText!=='PRO 👑'){alert('Free picture limit reached! Go Pro');show('profile');return}
+picCount--;document.getElementById('picLeft').innerText=picCount;
+let reader=new FileReader();
+reader.onload=async function(e){
+let base64=e.target.result.split(',')[1];
+document.getElementById('picPreview').src=e.target.result;document.getElementById('picPreview').style.display='block';
+document.getElementById('picResult').style.display='block';document.getElementById('picResult').innerText='EduAI dey read your photo... ⏳';
+let ans=await callGemini("You are EduAI. Look at this photo of a school question. Solve it step-by-step in "+lang+". Then give 2 similar practice questions. If you cannot see question, say what you see.",base64);
+document.getElementById('picResult').innerText="📸 Picture Solver ["+lang+"]\n\n"+ans;
+};
+reader.readAsDataURL(file);
+}
+async function markEssayReal(){
+let essay=document.getElementById('essay').value;
+if(!essay){alert('Paste your essay first');return}
+document.getElementById('markResult').style.display='block';document.getElementById('markResult').innerText='Examiner dey mark... ⏳';
+let ans=await callGemini("You are a strict WAEC examiner in Nigeria. Mark this student work out of 30. Show: MARK, where dem fail (spelling, grammar, points), then rewrite am correctly. Answer in "+lang+" + English. Student work: "+essay);
+document.getElementById('markResult').innerText="🇳🇬 WAEC Examiner Report\n\n"+ans;
+}
+
+// ======== REAL PAYSTACK ========
+function payWithPaystack(){
+let email=document.getElementById('proEmail').value;
+if(!email){alert('Put your email first for payment');return}
+if(PAYSTACK_PUBLIC_KEY==="YOUR_PAYSTACK_PUBLIC_KEY"){alert('You never put your Paystack Public Key yet. Go to top of code, paste your Paystack Public Key. Get am for paystack.com > Settings > API Keys');return}
+let handler=PaystackPop.setup({
+key:PAYSTACK_PUBLIC_KEY,
+email:email,
+amount:150000, // ₦1,500 in kobo
+currency:'NGN',
+ref:'EDUAI-'+Math.floor(Math.random()*1000000000),
+callback:function(response){
+document.getElementById('planBadge').innerText='PRO 👑';
+localStorage.setItem('eduai_pro','yes');
+alert('Payment Successful! 🎉 Welcome to PRO 👑 Ref: '+response.reference);
+show('home');
+},
+onClose:function(){alert('Payment cancelled. You fit try again.')}
+});
+handler.openIframe();
+}
+
+// CBT + QUIZ + GROUPS (same as before)
+let questions=[{q:"What is 2 + 3 x 4?",a:["14","10","20","24"],c:0},{q:"Capital of Nigeria?",a:["Lagos","Abuja","PH","Kano"],c:1},{q:"Photosynthesis happens in?",a:["Root","Leaf","Stem","Flower"],c:1}];
+let qi=0,score=0;
+function startQuiz(){qi=0;score=0;showQuiz()}
+function showQuiz(){let q=questions[qi];document.getElementById('quizBox').innerHTML='<div class="q"><b>Q'+(qi+1)+'/3</b><br>'+q.q+q.a.map((o,i)=>'<button onclick="check('+i+')">'+o+'</button>').join('')+'</div>';show('play')}
+function check(i){if(i===questions[qi].c){score+=20;xp+=20;alert('Correct! +20 ✅')}else{alert('Wrong ❌ Correct: '+questions[qi].a[questions[qi].c])}qi++;if(qi<questions.length)showQuiz();else document.getElementById('quizBox').innerHTML='<div class="q"><b>Done! 🎉 Score: '+score+'/60</b></div>'}
+function startCBT(n){document.getElementById('cbtBox').innerHTML='<div class="q"><b>CBT Started — '+n+' Qs</b><br>Q1: What is 2 + 3 x 4?<br><button onclick="alert(\'Correct!\')">14</button><button onclick="alert(\'Wrong\')">10</button></div>';document.getElementById('cbtTimer').innerText='⏰ Time: '+(n===180?'2:00:00':'30:00')}
+function createGroup(){let n=document.getElementById('groupName').value||'SS2 Science Group';let code=Math.floor(1000+Math.random()*9000);document.getElementById('groupBox').innerHTML='<div class="q"><b>Group: '+n+'</b><br>Code: <b>'+code+'</b><br>Link: eduai.ng/group/'+code+'</div>'}
+function joinGroup(){let c=document.getElementById('joinCode').value||'1234';document.getElementById('groupBox').innerHTML='<div class="q"><b>Joined Group ✅ Code: '+c+'</b></div>'}
+function sendChat(){let v=document.getElementById('chatInput').value;if(!v)return;document.getElementById('chatBox').innerHTML+='<br>You: '+v;document.getElementById('chatInput').value=''}
+let saved=localStorage.getItem('eduai_name');if(saved){document.getElementById('helloName').innerText=saved;show('home')}
+if(localStorage.getItem('eduai_pro')==='yes'){document.getElementById('planBadge').innerText='PRO 👑'}
+</script>
+</body>
+</html>
