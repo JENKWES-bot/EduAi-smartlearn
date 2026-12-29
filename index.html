@@ -235,7 +235,35 @@ function finishSetup(){let n=document.getElementById('uName').value||'Jenkwe';le
 function logout(){localStorage.clear();show('signin')}
 
 // ======== REAL AI - GEMINI ========
-async function callGemini(prompt, imageBase64=null){
+
+async function callGemini(prompt, imageBase64 = null, mimeType = "image/jpeg") {
+  try {
+    const response = await fetch("/api/ask", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        prompt,
+        imageBase64,
+        mimeType
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return "EduAI: " + (data.error || "Please try again.");
+    }
+
+    return data.answer || "No answer received.";
+
+  } catch (error) {
+    console.error("EduAI connection error:", error);
+    return "EduAI cannot connect right now. Please check your internet connection.";
+  }
+}
+
 if(GEMINI_API_KEY==="YOUR_GEMINI_API_KEY"){return "⚠️ You never put your Gemini API Key yet. Go to top of code, paste your key for GEMINI_API_KEY, then run again. Get free key for aistudio.google.com"}
 let parts=[{text:prompt}];
 if(imageBase64){parts.push({inline_data:{mime_type:"image/jpeg",data:imageBase64}})}
