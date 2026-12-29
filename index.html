@@ -290,7 +290,7 @@ reader.onload=async function(e){
 let base64=e.target.result.split(',')[1];
 document.getElementById('picPreview').src=e.target.result;document.getElementById('picPreview').style.display='block';
 document.getElementById('picResult').style.display='block';document.getElementById('picResult').innerText='EduAI dey read your photo... ⏳';
-let ans=await callGemini("You are EduAI. Look at this photo of a school question. Solve it step-by-step in "+lang+". Then give 2 similar practice questions. If you cannot see question, say what you see.",base64);
+let ans=await callGemini("You are EduAI. Look at this photo of a school question. Solve it step-by-step in "+lang+". Then give 2 similar practice questions.",base64,file.type);
 document.getElementById('picResult').innerText="📸 Picture Solver ["+lang+"]\n\n"+ans;
 };
 reader.readAsDataURL(file);
